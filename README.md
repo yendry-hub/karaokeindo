@@ -59,7 +59,7 @@ Aplikasi Karaoke Player dengan dukungan **Dual Monitor**, pemutaran lagu lokal, 
 - `libvlc.dll`
 - `libvlccore.dll`
 
-
+Visit KARAOKEINDO.COM
 
 
 
