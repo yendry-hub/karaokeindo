@@ -9,8 +9,17 @@
   var CONFIG = {
     siteId: 'karaokeindo',
     waNumber: '6281398952550',
-    waDisplay: '0813-9895-2550'
+    waDisplay: '0813-9895-2550',
+    // Isi URL download langsung aplikasi (misalnya link Google Drive / file .zip) di sini:
+    trialDownloadUrl: ''
   };
+
+  /* Bind tombol Download Aplikasi Gratis secara otomatis jika trialDownloadUrl diisi */
+  if (CONFIG.trialDownloadUrl) {
+    document.querySelectorAll('[data-trial-download]').forEach(function (el) {
+      el.setAttribute('href', CONFIG.trialDownloadUrl);
+    });
+  }
 
   /* --------------------------------------------------------------------------
      1. Sticky Header, Mobile Drawer & Dropdown Menu
