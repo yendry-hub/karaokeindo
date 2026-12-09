@@ -2084,185 +2084,161 @@ h4 {
 }
 
 /* ==========================================================================
-   Pricing Cards & Value Banner (Espresso Charcoal & Burnished Copper Pillars Style)
+   Pricing Cards & Value Banner (Harga Page & Home Preview)
    ========================================================================== */
-.section-pricing-stage {
-  background: linear-gradient(180deg, #f5efe7 0%, #fbf9f6 100%);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 22px;
   align-items: stretch;
 }
 
 .pricing-card {
   position: relative;
-  background: linear-gradient(160deg, #27221f 0%, #171412 100%);
-  color: #f6f2ec;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top: 4px solid var(--copper);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 30px 24px 28px;
+  padding: 28px 24px 26px;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  box-shadow:
-    0 22px 44px rgba(24, 22, 21, 0.2),
-    0 8px 18px rgba(24, 22, 21, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  justify-content: space-between;
+  box-shadow: var(--shadow-xs);
   transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .pricing-card:hover {
-  transform: translateY(-6px);
-  box-shadow:
-    0 30px 58px rgba(24, 22, 21, 0.28),
-    0 12px 24px rgba(194, 86, 45, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
 }
 
-.pricing-card.pricing-card-popular {
-  background: linear-gradient(160deg, #322620 0%, #191412 100%);
-  border-color: rgba(243, 161, 126, 0.34);
-  border-top: 4px solid #e06a3b;
+.pricing-card-featured {
+  background: linear-gradient(165deg, #27221f 0%, #171412 100%);
+  color: #f6f2ec;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 4px solid var(--copper);
   box-shadow:
-    0 26px 52px rgba(24, 22, 21, 0.28),
-    0 12px 26px rgba(194, 86, 45, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 22px 44px rgba(24, 22, 21, 0.22),
+    0 8px 18px rgba(194, 86, 45, 0.14);
 }
 
-.pricing-ribbon {
-  position: absolute;
-  top: 18px;
-  right: -34px;
-  width: 132px;
-  padding: 5px 0;
-  background: linear-gradient(135deg, #df6a3c 0%, #b34820 100%);
-  color: #ffffff;
+.pricing-card-featured:hover {
+  border-color: rgba(243, 161, 126, 0.36);
+}
+
+.pricing-badge {
+  display: inline-block;
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-align: center;
-  transform: rotate(45deg);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-  pointer-events: none;
+  letter-spacing: 0.09em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--copper-tint);
+  color: var(--copper-dark);
+  border: 1px solid var(--copper-border);
+  margin-bottom: 14px;
 }
 
-.pricing-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.pricing-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #d96538 0%, #b34820 100%);
+.pricing-card-featured .pricing-badge {
+  background: var(--copper);
   color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 10px 22px rgba(194, 86, 45, 0.36);
-  transition: transform 0.24s ease;
-}
-
-.pricing-card:hover .pricing-icon {
-  transform: scale(1.06);
-}
-
-.pricing-num {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.12);
-  letter-spacing: 0.04em;
-  user-select: none;
+  border-color: transparent;
 }
 
 .pricing-card h3 {
+  font-size: 1.42rem;
+  margin-bottom: 6px;
+}
+
+.pricing-card-featured h3 {
   color: #ffffff;
-  font-size: 1.58rem;
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: 0.015em;
-  margin: 0 0 6px;
 }
 
 .pricing-desc {
   margin: 0 0 18px;
   font-size: 0.9rem;
-  line-height: 1.48;
-  color: #cfc6bc;
-  min-height: 42px;
+  color: var(--text-secondary);
+  min-height: 44px;
+}
+
+.pricing-card-featured .pricing-desc {
+  color: #d6cec5;
 }
 
 .pricing-amount {
-  padding: 15px 0;
-  margin-bottom: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.11);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  padding: 16px 0;
+  margin-bottom: 18px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.pricing-card-featured .pricing-amount {
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .pricing-price {
   display: block;
   font-family: var(--font-display);
-  font-size: 2.18rem;
+  font-size: 2.15rem;
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.05;
+  color: var(--ink-dark);
+}
+
+.pricing-card-featured .pricing-price {
   color: #ffffff;
-  letter-spacing: 0.015em;
 }
 
 .pricing-period {
   display: inline-block;
-  margin-top: 5px;
-  font-size: 0.84rem;
+  margin-top: 4px;
+  font-size: 0.86rem;
   font-weight: 600;
+  color: var(--text-subtle);
+}
+
+.pricing-card-featured .pricing-period {
   color: #f3a17e;
 }
 
 .pricing-features {
   list-style: none;
-  margin: 0 0 26px;
+  margin: 0 0 24px;
   padding: 0;
   display: grid;
   gap: 10px;
   font-size: 0.9rem;
-  color: #e6dfd7;
+  color: var(--text-secondary);
+}
+
+.pricing-card-featured .pricing-features {
+  color: #ece6df;
 }
 
 .pricing-features li {
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  line-height: 1.42;
+  line-height: 1.45;
 }
 
 .pricing-features svg {
-  color: #f3a17e;
+  color: var(--copper);
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
-.pricing-features strong {
-  color: #ffffff;
-  font-weight: 700;
+.pricing-card-featured .pricing-features svg {
+  color: #f3a17e;
 }
 
 .pricing-cta {
   width: 100%;
   margin-top: auto;
-  padding: 12px 14px;
-  font-size: 0.92rem;
+  padding: 13px 14px;
+  font-size: 0.91rem;
   white-space: nowrap;
 }
 
@@ -2272,7 +2248,7 @@ h4 {
   border-left: 5px solid var(--copper);
   border-radius: var(--radius-md);
   padding: 26px 30px;
-  margin-top: 38px;
+  margin-top: 34px;
   display: flex;
   align-items: center;
   justify-content: space-between;
