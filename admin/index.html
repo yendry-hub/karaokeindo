@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CMS Artikel | Karaokeindo.com</title>
+	<meta name="robots" content="noindex, nofollow">
+	<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="cms.css">
+</head>
+<body>
+	<!-- Login Screen -->
+	<div id="loginView" class="login-wrapper">
+		<div class="login-card">
+			<div class="login-brand">
+				<img src="../images/favicon.svg" alt="Karaokeindo" width="42" height="42">
+				<div>
+					<h1>CMS Artikel Karaokeindo</h1>
+					<p>Kelola &amp; publish artikel langsung ke karaokeindo.com</p>
+				</div>
+			</div>
+
+			<form id="loginForm" class="login-form">
+				<div class="form-group">
+					<label for="tokenInput">GitHub Personal Access Token (PAT)</label>
+					<div class="input-with-btn">
+						<input type="password" id="tokenInput" placeholder="github_pat_... atau ghp_..." required autocomplete="current-password">
+						<button type="button" id="toggleTokenVis" class="btn-icon" title="Tampilkan / sembunyikan token" aria-label="Tampilkan token">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+						</button>
+					</div>
+				</div>
+
+				<label class="checkbox-row">
+					<input type="checkbox" id="rememberToken" checked>
+					<span>Ingat token di browser ini</span>
+				</label>
+
+				<div id="loginError" class="alert alert-error hidden"></div>
+
+				<button type="submit" id="loginBtn" class="btn btn-primary btn-block">
+					Masuk ke CMS
+				</button>
+			</form>
+
+			<details class="token-guide">
+				<summary>Cara membuat Token GitHub (1 Menit)</summary>
+				<ol>
+					<li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-grained Tokens</a> dan login ke akun pemilik repo (<code>yendry-hub</code>).</li>
+					<li>Isi <strong>Token name</strong>: <code>Karaokeindo CMS</code>.</li>
+					<li>Pada <strong>Repository access</strong>, pilih <strong>Only select repositories</strong> &rarr; pilih <code>yendry-hub/karaokeindo</code>.</li>
+					<li>Buka <strong>Permissions</strong> &rarr; <strong>Repository permissions</strong> &rarr; <strong>Contents</strong> &rarr; pilih <strong>Read and write</strong>.</li>
+					<li>Klik <strong>Generate token</strong>, lalu salin dan tempel token di atas.</li>
+				</ol>
+			</details>
+		</div>
+	</div>
+
+	<!-- Main CMS App -->
+	<div id="appView" class="app-shell hidden">
+		<header class="cms-header">
+			<div class="cms-header-inner">
+				<div class="cms-brand">
+					<img src="../images/favicon.svg" alt="" width="30" height="30">
+					<span>CMS <strong>Karaokeindo.com</strong></span>
+				</div>
+				<div class="cms-header-actions">
+					<a href="../artikel.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Lihat Halaman Artikel &nearr;</a>
+					<div id="userBadge" class="user-badge"></div>
+					<button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Keluar</button>
+				</div>
+			</div>
+		</header>
+
+		<main class="cms-main">
+			<!-- Article List View -->
+			<section id="listView" class="cms-container">
+				<div class="list-header">
+					<div>
+						<h2>Daftar Artikel</h2>
+						<p class="text-muted">Setiap perubahan yang dipublish otomatis memperbarui halaman artikel, beranda, dan sitemap.xml.</p>
+					</div>
+					<button type="button" id="newArticleBtn" class="btn btn-primary">+ Tulis Artikel Baru</button>
+				</div>
+
+				<div class="stats-row" id="statsRow">
+					<div class="stat-card">
+						<span class="stat-label">Total Artikel</span>
+						<strong class="stat-val" id="statTotal">0</strong>
+					</div>
+					<div class="stat-card">
+						<span class="stat-label">Published</span>
+						<strong class="stat-val text-success" id="statPublished">0</strong>
+					</div>
+					<div class="stat-card">
+						<span class="stat-label">Draft</span>
+						<strong class="stat-val text-warn" id="statDraft">0</strong>
+					</div>
+				</div>
+
+				<div class="toolbar-row">
+					<input type="search" id="searchInput" class="search-input" placeholder="Cari judul atau kategori artikel...">
+					<button type="button" id="refreshBtn" class="btn btn-outline btn-sm">Muat Ulang</button>
+				</div>
+
+				<div id="articlesList" class="articles-table-wrap">
+					<div class="loading-box">Memuat daftar artikel...</div>
+				</div>
+			</section>
+
+			<!-- Article Editor View -->
+			<section id="editorView" class="cms-container hidden">
+				<div class="editor-topbar">
+					<button type="button" id="backToListBtn" class="btn btn-ghost btn-sm">&larr; Kembali ke Daftar</button>
+					<div class="editor-topbar-actions">
+						<button type="button" id="previewBtn" class="btn btn-outline btn-sm">Preview Artikel</button>
+						<button type="button" id="savePublishBtn" class="btn btn-primary">Simpan &amp; Publish</button>
+					</div>
+				</div>
+
+				<div class="editor-grid">
+					<!-- Main Content Column -->
+					<div class="editor-main">
+						<div class="card">
+							<div class="form-group">
+								<label for="artTitle">Judul Artikel *</label>
+								<input type="text" id="artTitle" placeholder="Contoh: 7 Tips Mengelola Bisnis Family Karaoke agar Ramai Pengunjung" required>
+							</div>
+
+							<div class="form-group">
+								<label for="artSlug">Slug URL *</label>
+								<div class="slug-preview">
+									<span class="slug-prefix">karaokeindo.com/artikel/</span>
+									<input type="text" id="artSlug" placeholder="tips-mengelola-bisnis-family-karaoke" required>
+									<span class="slug-suffix">.html</span>
+								</div>
+							</div>
+
+							<div class="form-group">
+								<div class="editor-label-row">
+									<label>Konten Artikel *</label>
+									<button type="button" id="toggleHtmlBtn" class="btn btn-ghost btn-xs">Mode HTML</button>
+								</div>
+
+								<div id="wysiwygWrap" class="wysiwyg-wrap">
+									<div class="wysiwyg-toolbar" id="wysiwygToolbar">
+										<button type="button" data-cmd="formatBlock" data-val="p" title="Paragraf">P</button>
+										<button type="button" data-cmd="formatBlock" data-val="h2" title="Heading 2">H2</button>
+										<button type="button" data-cmd="formatBlock" data-val="h3" title="Heading 3">H3</button>
+										<span class="tb-sep"></span>
+										<button type="button" data-cmd="bold" title="Tebal (Bold)"><strong>B</strong></button>
+										<button type="button" data-cmd="italic" title="Miring (Italic)"><em>I</em></button>
+										<span class="tb-sep"></span>
+										<button type="button" data-cmd="insertUnorderedList" title="Bullet List">&bull; List</button>
+										<button type="button" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
+										<span class="tb-sep"></span>
+										<button type="button" id="insertCalloutBtn" title="Sisipkan Kotak Tips / Callout">Callout Box</button>
+										<button type="button" id="insertLinkBtn" title="Sisipkan Tautan">Link</button>
+										<button type="button" id="insertInlineImgBtn" title="Unggah & Sisipkan Gambar">Gambar</button>
+									</div>
+									<div id="richEditor" class="rich-editor" contenteditable="true" data-placeholder="Mulai tulis isi artikel di sini..."></div>
+								</div>
+
+								<textarea id="htmlEditor" class="html-editor hidden" rows="18" placeholder="<p>Tulis HTML artikel di sini...</p>"></textarea>
+								<input type="file" id="inlineImgInput" accept="image/*" class="hidden">
+							</div>
+						</div>
+					</div>
+
+					<!-- Sidebar Settings Column -->
+					<aside class="editor-sidebar">
+						<div class="card">
+							<h3>Pengaturan Publikasi</h3>
+							<div class="form-group">
+								<label for="artStatus">Status</label>
+								<select id="artStatus">
+									<option value="published">Published (Tampil di Website)</option>
+									<option value="draft">Draft (Simpan saja, belum tampil)</option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label for="artDate">Tanggal Terbit</label>
+								<input type="date" id="artDate" required>
+							</div>
+						</div>
+
+						<div class="card">
+							<h3>Kategori &amp; SEO</h3>
+							<div class="form-group">
+								<label for="artCategory">Kategori Singkat (Breadcrumb)</label>
+								<input type="text" id="artCategory" placeholder="Contoh: Panduan Bisnis" required>
+							</div>
+							<div class="form-group">
+								<label for="artMetaLabel">Label Meta Kartu</label>
+								<input type="text" id="artMetaLabel" placeholder="Contoh: Panduan Bisnis • Tips Venue">
+							</div>
+							<div class="form-group">
+								<label for="artExcerpt">Ringkasan / Meta Description *</label>
+								<textarea id="artExcerpt" rows="3" placeholder="Ringkasan singkat artikel (120–160 karakter untuk SEO Google)..." required></textarea>
+								<div class="char-counter"><span id="excerptCount">0</span> / 160 karakter disarankan</div>
+							</div>
+						</div>
+
+						<div class="card">
+							<h3>Gambar Cover</h3>
+							<div class="cover-preview-box" id="coverPreviewBox">
+								<img id="coverPreviewImg" src="../images/hero-karaoke-lounge.webp" alt="Preview Cover">
+							</div>
+							<div class="form-group">
+								<label for="coverFileInput" class="btn btn-outline btn-block btn-sm upload-btn-label">
+									Unggah Gambar Baru (.webp / .jpg / .png)
+								</label>
+								<input type="file" id="coverFileInput" accept="image/*" class="hidden">
+								<small id="pendingCoverNote" class="text-success hidden"></small>
+							</div>
+							<div class="form-group">
+								<label for="artCoverSelect">Atau Pilih Gambar yang Ada</label>
+								<select id="artCoverSelect">
+									<option value="images/hero-karaoke-lounge.webp">hero-karaoke-lounge.webp</option>
+									<option value="images/software-kasir-billing.webp">software-kasir-billing.webp</option>
+									<option value="images/layanan-instalasi-karaoke.webp">layanan-instalasi-karaoke.webp</option>
+									<option value="images/software-karaoke-player.webp">software-karaoke-player.webp</option>
+									<option value="images/software-admin-manajemen.webp">software-admin-manajemen.webp</option>
+									<option value="images/layanan-analitik-karaoke.webp">layanan-analitik-karaoke.webp</option>
+									<option value="images/software-karaoke-equalizer.webp">software-karaoke-equalizer.webp</option>
+									<option value="images/software-karaoke-keyboard.webp">software-karaoke-keyboard.webp</option>
+									<option value="images/banner-karaoke-audio.webp">banner-karaoke-audio.webp</option>
+									<option value="images/og-karaokeindo.jpg">og-karaokeindo.jpg</option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label for="artCoverAlt">Alt Text Gambar (SEO)</label>
+								<input type="text" id="artCoverAlt" placeholder="Deskripsi singkat isi gambar...">
+							</div>
+						</div>
+					</aside>
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<!-- Preview Modal -->
+	<div id="previewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+		<div class="modal-backdrop" id="closePreviewBackdrop"></div>
+		<div class="modal-content">
+			<div class="modal-header">
+				<h3 id="previewTitle">Preview Artikel</h3>
+				<button type="button" id="closePreviewBtn" class="btn btn-ghost btn-sm">&times; Tutup</button>
+			</div>
+			<div id="previewBody" class="modal-body preview-prose"></div>
+		</div>
+	</div>
+
+	<!-- Loading / Publishing Overlay -->
+	<div id="loadingOverlay" class="loading-overlay hidden">
+		<div class="loading-card">
+			<div class="spinner"></div>
+			<p id="loadingText">Menyimpan perubahan ke GitHub...</p>
+		</div>
+	</div>
+
+	<!-- Toast Notification -->
+	<div id="toast" class="toast hidden"></div>
+
+	<script src="cms.js"></script>
+</body>
+</html>

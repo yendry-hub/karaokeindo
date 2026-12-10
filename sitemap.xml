@@ -78,6 +78,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- ARTICLES_SITEMAP_START -->
   <url>
     <loc>https://karaokeindo.com/artikel/cara-memilih-software-karaoke-bisnis.html</loc>
     <lastmod>2026-12-08</lastmod>
@@ -96,6 +97,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <!-- ARTICLES_SITEMAP_END -->
   <url>
     <loc>https://karaokeindo.com/hubungi-kami.html</loc>
     <lastmod>2026-12-08</lastmod>
