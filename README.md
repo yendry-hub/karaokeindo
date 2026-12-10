@@ -32,10 +32,9 @@ Aplikasi Karaoke Player dengan dukungan **Dual Monitor**, pemutaran lagu lokal, 
 ## Cara Instalasi di PC Baru (Zero-Install / Portable)
 
 1. Ekstrak file `.zip` distribusi ke folder tujuan (misalnya `D:\PlayerKaraoke2027\`).
-2. *(Opsional)* Jika tampilan font kurang sesuai, klik kanan `BRADHITC.TTF` → **Install** (atau **Install for all users**).
-3. Pastikan **Display Settings** Windows berada pada mode **Extend these displays** jika menggunakan 2 monitor.
-5. Jalankan YenPlayerKaraoke2027.exe.
-6. *(Opsional)* Saat pertama kali memutar YouTube, Anda dapat login akun YouTube Premium di profil `yt_profile` agar bebas iklan secara permanen (login tersimpan otomatis).
+2. Pastikan **Display Settings** Windows berada pada mode **Extend these displays** jika menggunakan 2 monitor.
+3. Jalankan YenPlayerKaraoke2027.exe.
+4. *(Opsional)* Saat pertama kali memutar YouTube, Anda dapat login akun YouTube Premium di profil `yt_profile` agar bebas iklan secara permanen (login tersimpan otomatis).
 
 ---
 
