@@ -296,7 +296,7 @@
 			a.slug.toLowerCase().includes(q)
 		);
 
-		const pubCount = state.articles.filter((a) => a.status !== 'draft').length;
+		const pubCount = state.articles.filter((a) => a.status === 'published').length;
 		statTotal.textContent = state.articles.length;
 		statPublished.textContent = pubCount;
 		statDraft.textContent = state.articles.length - pubCount;
@@ -307,7 +307,10 @@
 		}
 
 		articlesList.innerHTML = filtered.map((art) => {
-			const isDraft = art.status === 'draft';
+			const status = art.status || 'published';
+			const isPublished = status === 'published';
+			const badgeClass = status === 'published' ? 'badge-published' : status === 'scheduled' ? 'badge-scheduled' : 'badge-draft';
+			const badgeText = status === 'published' ? 'Published' : status === 'scheduled' ? 'Terjadwal' : 'Draft';
 			const thumb = art.coverImage ? `../${art.coverImage}` : '../images/hero-karaoke-lounge.webp';
 			return `
 				<div class="article-row">
@@ -315,7 +318,7 @@
 					<div class="article-row-info">
 						<h3>${escapeHtml(art.title)}</h3>
 						<div class="article-row-meta">
-							<span class="badge ${isDraft ? 'badge-draft' : 'badge-published'}">${isDraft ? 'Draft' : 'Published'}</span>
+							<span class="badge ${badgeClass}">${badgeText}</span>
 							<span>${escapeHtml(art.category || 'Artikel')}</span>
 							<span>&bull;</span>
 							<span>${escapeHtml(art.datePublished || '')}</span>
@@ -325,7 +328,7 @@
 					</div>
 					<div class="article-row-actions">
 						<button type="button" class="btn btn-outline btn-sm" data-edit="${escapeHtml(art.slug)}">Edit</button>
-						${!isDraft ? `<a href="../artikel/${escapeHtml(art.slug)}.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Lihat &nearr;</a>` : ''}
+						${isPublished ? `<a href="../artikel/${escapeHtml(art.slug)}.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Lihat &nearr;</a>` : ''}
 						<button type="button" class="btn btn-danger btn-sm" data-delete="${escapeHtml(art.slug)}">Hapus</button>
 					</div>
 				</div>
@@ -820,7 +823,7 @@ ${sidebarItems}
 	// --- Publish / Delete ---
 	async function syncSiteAndCommit(updatedArticles, commitMessage, extraFiles = [], deletePaths = []) {
 		const sorted = getSortedArticles(updatedArticles);
-		const published = sorted.filter((a) => a.status !== 'draft');
+		const published = sorted.filter((a) => a.status === 'published');
 
 		setLoading(true, 'Mengambil template halaman terbaru...');
 		const [artikelPage, indexPage, sitemapXml] = await Promise.all([
@@ -925,9 +928,9 @@ ${sidebarItems}
 		}
 
 		const pathsToDelete = [];
-		if ((state.editingSlug && state.editingSlug !== slug) || status === 'draft') {
+		if ((state.editingSlug && state.editingSlug !== slug) || status !== 'published') {
 			const oldSlug = state.editingSlug || slug;
-			if (state.articles.some((a) => a.slug === oldSlug && a.status !== 'draft')) {
+			if (state.articles.some((a) => a.slug === oldSlug && a.status === 'published')) {
 				pathsToDelete.push(`artikel/${oldSlug}.html`);
 			}
 		}
@@ -960,7 +963,7 @@ ${sidebarItems}
 		}
 
 		const updatedArticles = state.articles.filter((a) => a.slug !== slug);
-		const pathsToDelete = art.status !== 'draft' ? [`artikel/${slug}.html`] : [];
+		const pathsToDelete = art.status === 'published' ? [`artikel/${slug}.html`] : [];
 
 		try {
 			await syncSiteAndCommit(

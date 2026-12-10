@@ -1,0 +1,37 @@
+name: Auto-Publish Scheduled Articles
+
+on:
+  schedule:
+    # 02:00 UTC = 09:00 WIB (Senin, Rabu, Jumat)
+    - cron: '0 2 * * 1,3,5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-articles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Publish due scheduled articles
+        run: node scripts/publish-scheduled.mjs
+
+      - name: Commit and push if updated
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git config user.name "Karaokeindo Bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/articles.json artikel/ artikel.html index.html sitemap.xml
+            git commit -m "Auto-publish scheduled articles ($(TZ=Asia/Jakarta date +%Y-%m-%d))"
+            git push
+          else
+            echo "No scheduled articles due today."
+          fi

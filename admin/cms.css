@@ -375,6 +375,7 @@ input:focus, select:focus, textarea:focus {
 	text-transform: uppercase;
 }
 .badge-published { background: var(--success-bg); color: var(--success); }
+.badge-scheduled { background: #eff6ff; color: #2563eb; }
 .badge-draft { background: var(--warn-bg); color: var(--warn); }
 
 .article-row-actions {
