@@ -8,8 +8,8 @@
 
   var CONFIG = {
     siteId: 'karaokeindo',
-    waNumber: '6281398952550',
-    waDisplay: '0813-9895-2550',
+    waNumber: '6285143542135',
+    waDisplay: '0851-4354-2135',
     // Isi URL download langsung aplikasi (misalnya link Google Drive / file .zip) di sini:
     trialDownloadUrl: 'https://drive.google.com/file/d/1YsnbM9o4W-al5KtvUDEqVqEh_Z87KLJj/view?usp=sharing'
   };
