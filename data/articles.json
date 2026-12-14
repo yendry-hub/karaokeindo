@@ -161,7 +161,7 @@
     "coverHeight": 679,
     "datePublished": "2026-12-14",
     "dateModified": "2026-12-14",
-    "status": "scheduled",
+    "status": "published",
     "contentHtml": "<p>Hampir setiap minggu selalu ada lagu viral baru di media sosial yang langsung dicari tamu saat datang ke tempat karaoke. Jika software hanya mengandalkan database lagu offline, tamu bisa kecewa karena lagu yang mereka cari belum tersedia.</p>\n<h2>1. Terintegrasi Langsung di Dalam Aplikasi (Tanpa Buka Chrome Manual)</h2>\n<p>Banyak sistem lama memaksa staf atau tamu membuka browser Chrome secara terpisah untuk memutar YouTube. Di <strong>Karaokeindo</strong>, pemutar <strong>YouTube Hybrid</strong> dikontrol langsung dari aplikasi utama—tampil <em>borderless fullscreen</em> langsung di TV tamu (Monitor 2) sesuai versi Windows yang digunakan (WebView2 untuk Windows 10/11 dan engine portable khusus untuk Windows 7).</p>\n<h2>2. Auto-Skip Iklan &amp; Matikan Autoplay Rekomendasi</h2>\n<p>Dua gangguan terbesar saat memutar YouTube di room karaoke adalah iklan di tengah lagu serta video acak yang berputar otomatis setelah lagu selesai. Sistem kami dilengkapi mekanisme <strong>Auto-Skip Ads</strong> dan mematikan <strong>Autoplay YouTube</strong> secara otomatis.</p>\n<div class=\"callout-box\">\n  <strong>Auto-Next ke Antrean Lagu Lokal Maupun YouTube</strong>\n  <p>Begitu lagu YouTube selesai, sistem otomatis memicu antrean lagu berikutnya—baik itu lagu dari harddisk lokal maupun video YouTube lain—tanpa jeda canggung.</p>\n</div>\n<h2>3. Kontrol Volume, Pause, dan Stop dari Layar Sentuh</h2>\n<p>Tamu tetap bisa mengatur volume, pause, lanjut, atau menghentikan lagu YouTube langsung dari antarmuka layar sentuh di Monitor 1.</p>"
   },
   {
