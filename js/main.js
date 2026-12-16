@@ -11,7 +11,7 @@
     waNumber: '6285143542135',
     waDisplay: '0851-4354-2135',
     // Isi URL download langsung aplikasi (misalnya link Google Drive / file .zip) di sini:
-    trialDownloadUrl: 'https://drive.google.com/file/d/1YsnbM9o4W-al5KtvUDEqVqEh_Z87KLJj/view?usp=sharing'
+    trialDownloadUrl: 'https://drive.google.com/file/d/1EP9gPUt4WiO5hhRUQnxROx502Mo3XStn/view?usp=sharing'
   };
 
   /* Bind tombol Download Aplikasi Gratis secara otomatis jika trialDownloadUrl diisi */
