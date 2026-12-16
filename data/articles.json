@@ -146,7 +146,7 @@
     "coverHeight": 679,
     "datePublished": "2026-12-16",
     "dateModified": "2026-12-16",
-    "status": "scheduled",
+    "status": "published",
     "contentHtml": "<p>Mengelola ribuan file video karaoke di banyak ruangan atau beberapa cabang sekaligus sering kali memakan waktu jika masih dilakukan dengan menyalin file secara manual menggunakan flashdisk atau harddisk eksternal. Kehadiran fitur <strong>sinkronisasi Google Drive</strong> menyederhanakan proses tersebut secara drastis.</p>\n<h2>1. Update Lagu Baru Terpusat dari Mana Saja</h2>\n<p>Admin cukup mengunggah lagu-lagu terbaru ke folder Google Drive yang telah dikonfigurasi. Perangkat di venue dapat melakukan sinkronisasi secara terjadwal maupun manual sehingga koleksi lagu selalu segar mengikuti tren musik terkini.</p>\n<h2>2. Tetap Aman dengan Fallback Database Lokal</h2>\n<p>Bagaimana jika koneksi internet sedang melambat atau terputus? Sistem Karaokeindo mendukung kombinasi <strong>database server lokal</strong> dan <strong>cadangan lokal di PC room</strong>. Artinya, operasional tamu tidak akan terhenti meskipun internet mengalami gangguan sementara.</p>\n<div class=\"callout-box\">\n  <strong>Kombinasi Ideal: Lokal + Google Drive + YouTube</strong>\n  <p>Lagu populer tersimpan rapi di server lokal dan tersinkron via Google Drive, sementara lagu request mendadak yang sangat baru bisa langsung diputar lewat <strong>YouTube Hybrid</strong>.</p>\n</div>\n<h2>3. Hemat Waktu Teknisi &amp; Operasional</h2>\n<p>Pengelola venue multi-cabang tidak perlu lagi mengirim teknisi ke setiap lokasi hanya untuk memperbarui daftar lagu bulanan.</p>"
   },
   {
