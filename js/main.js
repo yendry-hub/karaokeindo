@@ -28,6 +28,26 @@
   var navToggle = document.getElementById('navToggle');
   var navLinks = document.getElementById('navLinks');
 
+  if (navLinks && !navLinks.querySelector('a[href$="download.html"]')) {
+    var inSubdirectory = /\/(fitur|artikel)\//.test(window.location.pathname);
+    var downloadHref = inSubdirectory ? '../download.html' : 'download.html';
+    var hargaLink = navLinks.querySelector('a[href$="harga.html"]');
+    var downloadItem = document.createElement('li');
+    var downloadLink = document.createElement('a');
+    downloadLink.href = downloadHref;
+    downloadLink.textContent = 'Download';
+    if (/\/download\.html$/.test(window.location.pathname)) {
+      downloadLink.className = 'active';
+      downloadLink.setAttribute('aria-current', 'page');
+    }
+    downloadItem.appendChild(downloadLink);
+    if (hargaLink && hargaLink.parentElement) {
+      hargaLink.parentElement.insertAdjacentElement('afterend', downloadItem);
+    } else {
+      navLinks.appendChild(downloadItem);
+    }
+  }
+
   if (header) {
     window.addEventListener('scroll', function () {
       header.classList.toggle('scrolled', window.scrollY > 24);

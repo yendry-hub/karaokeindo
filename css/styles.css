@@ -1452,6 +1452,142 @@ h4 {
   color: var(--text-secondary);
 }
 
+/* Download Page */
+.download-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.download-card,
+.download-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.download-card {
+  padding: 36px;
+  border-top: 4px solid var(--copper);
+}
+
+.download-card h2 {
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  margin-bottom: 10px;
+}
+
+.download-lead {
+  max-width: 650px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.download-meta {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.download-meta li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.download-meta strong {
+  color: var(--ink-dark);
+}
+
+.download-meta span {
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.download-button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.download-note {
+  margin: 10px 0 0;
+  text-align: center;
+  color: var(--text-subtle);
+  font-size: 0.82rem;
+}
+
+.download-panel {
+  padding: 28px;
+  background: linear-gradient(160deg, #27221f 0%, #171412 100%);
+  color: #ece6df;
+}
+
+.download-panel h3,
+.download-panel .eyebrow {
+  color: #ffffff;
+}
+
+.download-checks {
+  list-style: none;
+  margin: 18px 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  color: #d6cec5;
+  font-size: 0.92rem;
+}
+
+.download-checks li {
+  padding-left: 18px;
+  position: relative;
+}
+
+.download-checks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--copper);
+}
+
+.download-panel .btn-outline {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+  width: 100%;
+}
+
+.download-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px;
+  background: var(--copper-tint);
+  border: 1px solid var(--copper-border);
+  border-radius: var(--radius-lg);
+}
+
+.download-help h2 {
+  margin-bottom: 8px;
+}
+
+.download-help p {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 680px;
+}
+
 /* Contact & Estimator */
 .contact-grid {
   display: grid;
@@ -2380,6 +2516,27 @@ h4 {
 @media (max-width: 640px) {
   .container {
     padding: 0 18px;
+  }
+
+  .download-grid,
+  .download-help {
+    grid-template-columns: 1fr;
+  }
+
+  .download-grid {
+    display: grid;
+  }
+
+  .download-help {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .download-card,
+  .download-panel,
+  .download-help {
+    padding: 24px 20px;
   }
 
   .top-bar {
