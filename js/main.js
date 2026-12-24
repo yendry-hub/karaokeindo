@@ -14,6 +14,12 @@
     trialDownloadUrl: 'https://github.com/yendry-hub/Download_Releases/releases/download/v.8.2.21/YenPlayerKaraoke2027_update_8.2.21.zip'
   };
 
+  var jakartaMonth = new Intl.DateTimeFormat('en-US', {
+    month: '2-digit',
+    timeZone: 'Asia/Jakarta'
+  }).format(new Date());
+  document.body.classList.toggle('christmas-theme', jakartaMonth === '12');
+
   /* Bind tombol Download Aplikasi Gratis secara otomatis jika trialDownloadUrl diisi */
   if (CONFIG.trialDownloadUrl) {
     document.querySelectorAll('[data-trial-download]').forEach(function (el) {

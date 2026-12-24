@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://karaokeindo.com/sitemap.xml
+Sitemap: https://karaokeindo.com/sitemap-index.xml
