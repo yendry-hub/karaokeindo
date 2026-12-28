@@ -71,7 +71,7 @@
     "coverHeight": 679,
     "datePublished": "2026-12-28",
     "dateModified": "2026-12-28",
-    "status": "scheduled",
+    "status": "published",
     "contentHtml": "<p>Salah satu kekhawatiran terbesar pemilik bisnis karaoke saat tidak berada di lokasi adalah potensi manipulasi transaksi di meja kasir—seperti membatalkan nota setelah tamu membayar tunai atau memberikan diskon tanpa izin. Solusinya bukan sekadar memasang CCTV, melainkan mengunci celah tersebut langsung di level software.</p>\n<h2>1. Pisahkan Akun Login untuk Setiap Kasir &amp; Shift</h2>\n<p>Jangan pernah menggunakan satu akun admin bersama-sama. Setiap petugas kasir wajib memiliki username dan password masing-masing sehingga setiap pembukaan room dan penerimaan pembayaran tercatat atas nama penanggung jawab shift yang bersangkutan.</p>\n<h2>2. Batasi Fitur Sensitif Hanya untuk Supervisor atau Owner</h2>\n<p>Melalui <strong>Panel Admin Karaokeindo</strong>, Anda dapat membatasi siapa saja yang boleh melakukan hapus item, pembatalan transaksi, atau mengubah harga paket. Kasir reguler hanya fokus pada operasional check-in, tambah pesanan F&amp;B, dan cetak struk.</p>\n<div class=\"callout-box\">\n  <strong>Rekam Jejak Otomatis di Log Activity</strong>\n  <p>Setiap aksi penting—mulai dari jam buka room, perpanjangan durasi, hingga perubahan stok—tersimpan permanen di menu <strong>Log Activity</strong> yang tidak bisa dihapus oleh kasir.</p>\n</div>\n<h2>3. Cocokkan Stok F&amp;B dengan Laporan Penjualan</h2>\n<p>Karena modul kasir terhubung dengan <strong>Inventory Stock</strong>, selisih antara jumlah minuman yang keluar dari gudang/kulkas dan jumlah yang terjual di sistem dapat langsung terlihat saat tutup shift.</p>"
   },
   {
