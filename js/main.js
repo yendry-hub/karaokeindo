@@ -11,7 +11,7 @@
     waNumber: '6285143542135',
     waDisplay: '0851-4354-2135',
     // Isi URL download langsung aplikasi (misalnya link Google Drive / file .zip) di sini:
-    trialDownloadUrl: 'https://github.com/yendry-hub/Download_Releases/releases/download/v.8.2.21/YenPlayerKaraoke2027_update_8.2.21.zip'
+    trialDownloadUrl: 'https://github.com/yendry-hub/Download_Releases/releases/download/v.8.2.23/YenPlayerKaraoke2027_update_8.2.23.zip'
   };
 
   /* Bind tombol Download Aplikasi Gratis secara otomatis jika trialDownloadUrl diisi */
